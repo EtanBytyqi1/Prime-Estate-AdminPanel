@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Estate - Hyrje Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <div class="logo">
+      <span>Prime</span>
+      <small>Estate</small>
+    </div>
+    <h1>Mirë se vini</h1>
+    <p class="subtitle">Hyni në llogarinë tuaj të adminit</p>
+    <div class="login-error" id="loginError">Email ose fjalëkalim i gabuar</div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Adresa Email</label>
+        <input type="email" id="email" placeholder="admin@primeestate.com" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Fjalëkalimi</label>
+        <input type="password" id="password" placeholder="Shkruani fjalëkalimin" required> 
+      </div>
+      <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Hyr</button>
+    </form>
+    <p style="margin-top:20px;font-size:12px;color:var(--text-light);text-align:center;">
+      Demo: admin@primeestate.com / admin123
+    </p>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      if (Auth.login(email, password)) {
+        errorEl.style.display = 'none';
+        btn.textContent = 'Duke u drejtuar...';
+        btn.disabled = true;
+        window.location.href = 'properties.html';
+      } else {
+        errorEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
+
+

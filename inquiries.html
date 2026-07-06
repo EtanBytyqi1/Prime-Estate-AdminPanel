@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kërkesat - Prime Estate</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">PR</div>
+        <div class="brand-text">
+          <h2>Prime Estate</h2>
+          <small>Paneli Admin</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Kryesore</div>
+        
+        <a href="properties.html"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Pronat</a>
+        <a href="users.html"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Përdoruesit</a>
+        <a href="inquiries.html" class="active"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Kërkesat <span class="badge" id="inqBadge">0</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">AU</div>
+          <div class="user-details">
+            <div class="name" id="userName">Admin</div>
+            <div class="role" id="userRole">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="top-header">
+        <button class="menu-toggle" id="menuToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-title">Kërkesat</div>
+        <div class="header-actions">
+          <button class="btn btn-outline btn-sm" id="logoutBtn">Dil</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="toolbar">
+          <div class="left">
+            <div class="search-input">
+              <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <input type="text" id="searchInput" placeholder="Kërko kërkesa...">
+            </div>
+            <select class="filter-select" id="statusFilter">
+              <option value="all">Të gjitha statuset</option>
+              <option value="new">Të reja</option>
+              <option value="contacted">Në kontakt</option>
+              <option value="closed">Të mbyllura</option>
+            </select>
+          </div>
+          <div class="right"></div>
+        </div>
+        <div class="card">
+          <div class="card-body no-padding">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Emri</th>
+                    <th>Email</th>
+                    <th>Telefoni</th>
+                    <th>Prona</th>
+                    <th>Mesazhi</th>
+                    <th>Statusi</th>
+                    <th>Data</th>
+                    <th>Veprimet</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        
+        <h3>Detajet e Kërkesës</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="viewInquiryBody"></div>
+      <div class="modal-footer">
+        <select id="inquiryStatusSelect" style="padding:9px 14px;border:1.5px solid var(--border);border-radius:var(--radius);margin-right:auto;">
+          <option value="new">E re</option>
+          <option value="contacted">Në kontakt</option>
+          <option value="closed">E mbyllur</option>
+        </select>
+        <button class="btn btn-outline" onclick="App.closeModal('viewModal')">Mbyll</button>
+        <button class="btn btn-primary" id="updateStatusBtn">Përditëso Statusin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3>Konfirmo Fshirjen</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:15px;">Jeni të sigurtë që doni të fshini këtë kërkesë?</p>
+        <p id="deleteItemName" style="color:var(--text-light);margin-top:8px;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.closeModal('deleteModal')">Anulo</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Fshij</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    let currentPage = 1;
+    const perPage = 8;
+    let deleteTargetId = null;
+    let viewingId = null;
+
+    async function filterAndPaginate() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const properties = await DB.getProperties();
+      let list = DB.getInquiries();
+
+      if (search) {
+        list = list.filter(i =>
+          i.name.toLowerCase().includes(search) ||
+          i.email.toLowerCase().includes(search) ||
+          (properties.find(p => p.id === i.propertyId)?.title || '').toLowerCase().includes(search)
+        );
+      }
+      if (status !== 'all') list = list.filter(i => i.status === status);
+
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const page = list.slice(start, start + perPage);
+
+      const tbody = document.getElementById('inquiriesBody');
+      tbody.innerHTML = page.map(i => {
+        const prop = properties.find(p => p.id === i.propertyId);
+        return `
+          <tr>
+            <td><strong>${App.escapeHtml(i.name)}</strong></td>
+            <td>${App.escapeHtml(i.email)}</td>
+            <td>${App.escapeHtml(i.phone || '-')}</td>
+            <td>${prop ? App.escapeHtml(prop.title) : '<span style="color:var(--text-light)">E fshirë</span>'}</td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${App.escapeHtml(i.message || '-')}</td>
+            <td>${App.getInquiryStatusBadge(i.status)}</td>
+            <td style="font-size:12px;color:var(--text-light)">${App.formatDate(i.createdAt)}</td>
+            <td>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" onclick="viewInquiry(${i.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button class="btn btn-danger btn-sm" onclick="confirmDelete(${i.id}, '${App.escapeHtml(i.name)}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      if (!page.length) {
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h4>Nuk u gjet asnjë kërkesë</h4><p>Provoni të ndryshoni kërkimin ose filtrat</p></div></td></tr>';
+      }
+
+      App.renderPagination(document.getElementById('pagination'), currentPage, totalPages, (page) => {
+        currentPage = page;
+        filterAndPaginate();
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => { currentPage = 1; filterAndPaginate(); });
+    document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; filterAndPaginate(); });
+
+    async function viewInquiry(id) {
+      viewingId = id;
+      const inquiries = DB.getInquiries();
+      const properties = await DB.getProperties();
+      const i = inquiries.find(x => x.id === id);
+      if (!i) return;
+      const prop = properties.find(p => p.id === i.propertyId);
+      document.getElementById('inquiryStatusSelect').value = i.status;
+      document.getElementById('viewInquiryBody').innerHTML = `
+        <div style="margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Emri</label><span style="font-size:15px;font-weight:600;">${App.escapeHtml(i.name)}</span></div>
+            <div><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Data</label><span>${App.formatDate(i.createdAt)}</span></div>
+            <div><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Email</label><span>${App.escapeHtml(i.email)}</span></div>
+            <div><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Telefoni</label><span>${App.escapeHtml(i.phone || '-')}</span></div>
+            <div style="grid-column:1/-1;"><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Prona</label><span>${prop ? App.escapeHtml(prop.title) : '<span style="color:var(--text-light)">E fshirë</span>'}</span></div>
+            <div style="grid-column:1/-1;"><label style="font-size:12px;font-weight:600;color:var(--text-light);display:block;">Mesazhi</label><p style="margin-top:4px;padding:12px;background:#f9fafb;border-radius:var(--radius);line-height:1.6;">${App.escapeHtml(i.message || 'Nuk ka mesazh')}</p></div>
+          </div>
+        </div>
+      `;
+      App.openModal('viewModal');
+    }
+
+    document.getElementById('updateStatusBtn').addEventListener('click', function() {
+      if (!viewingId) return;
+      const newStatus = document.getElementById('inquiryStatusSelect').value;
+      DB.updateInquiry(viewingId, { status: newStatus });
+      App.showToast('Statusi u përditësua!');
+      App.closeModal('viewModal');
+      filterAndPaginate();
+      updateBadge();
+    });
+
+    function confirmDelete(id, name) {
+      deleteTargetId = id;
+      document.getElementById('deleteItemName').textContent = `Kërkesë nga "${name}"`;
+      App.openModal('deleteModal');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+      if (deleteTargetId) {
+        DB.deleteInquiry(deleteTargetId);
+        App.showToast('Kërkesa u fshi!');
+        App.closeModal('deleteModal');
+        deleteTargetId = null;
+        filterAndPaginate();
+        updateBadge();
+      }
+    });
+
+    function updateBadge() {
+      const inquiries = DB.getInquiries();
+      document.getElementById('inqBadge').textContent = inquiries.filter(i => i.status === 'new').length;
+    }
+
+    (async function init() {
+      updateBadge();
+      await filterAndPaginate();
+    })();
+  </script>
+</body>
+</html>
+

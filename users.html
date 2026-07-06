@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Përdoruesit - Prime Estate</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">PR</div>
+        <div class="brand-text">
+          <h2>Prime Estate</h2>
+          <small>Paneli Admin</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Kryesore</div>
+       
+        <a href="properties.html"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Pronat</a>
+        <a href="users.html" class="active"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Përdoruesit</a>
+        <a href="inquiries.html"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Kërkesat <span class="badge" id="inqBadge">0</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">AU</div>
+          <div class="user-details">
+            <div class="name" id="userName">Admin</div>
+            <div class="role" id="userRole">Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="top-header">
+        <button class="menu-toggle" id="menuToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-title">Përdoruesit</div>
+        <div class="header-actions">
+          <button class="btn btn-outline btn-sm" id="logoutBtn">Dil</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="toolbar">
+          <div class="left">
+            <div class="search-input">
+              <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <input type="text" id="searchInput" placeholder="Kërko përdorues...">
+            </div>
+            <select class="filter-select" id="roleFilter">
+              <option value="all">Të gjitha rolet</option>
+              <option value="admin">Admin</option>
+              <option value="agent">Agjent</option>
+            </select>
+          </div>
+          <div class="right">
+            <button class="btn btn-primary" onclick="openAddModal()">+ Shto Përdorues</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body no-padding">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Emri</th>
+                    <th>Email</th>
+                    <th>Roli</th>
+                    <th>Statusi</th>
+                    <th>Veprimet</th>
+                  </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit User Modal -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Shto Përdorues</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <form id="userForm">
+        <div class="modal-body">
+          <input type="hidden" id="userId">
+          <div class="form-group">
+            <label for="userNameInput">Emri i plotë</label>
+            <input type="text" id="userNameInput" required>
+          </div>
+          <div class="form-group">
+            <label for="userEmail">Email</label>
+            <input type="email" id="userEmail" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="userPassword">Fjalëkalimi</label>
+              <input type="password" id="userPassword" placeholder="Lini bosh për të ruajtur">
+            </div>
+            <div class="form-group">
+              <label for="userRole">Roli</label>
+              <select id="userRoleSelect" required>
+                <option value="admin">Admin</option>
+                <option value="agent">Agjent</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="App.closeModal('userModal')">Anulo</button>
+          <button type="submit" class="btn btn-primary" id="saveUserBtn">Ruaj Përdoruesin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete User Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3>Konfirmo Fshirjen</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:15px;">Jeni të sigurtë që doni të fshini këtë përdorues?</p>
+        <p id="deleteItemName" style="color:var(--text-light);margin-top:8px;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.closeModal('deleteModal')">Anulo</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Fshij</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    let deleteUserId = null;
+
+    function renderUsers() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const role = document.getElementById('roleFilter').value;
+      let list = Auth.getUsers();
+
+      if (search) list = list.filter(u => u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search));
+      if (role !== 'all') list = list.filter(u => u.role === role);
+
+      const tbody = document.getElementById('usersBody');
+      tbody.innerHTML = list.map(u => `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;">${Auth.getAvatar(u.name)}</div>
+              <strong>${App.escapeHtml(u.name)}</strong>
+            </div>
+          </td>
+          <td>${App.escapeHtml(u.email)}</td>
+          <td><span class="status-badge ${u.role === 'admin' ? 'active' : 'pending'}">${u.role === 'admin' ? 'Admin' : 'Agjent'}</span></td>
+          <td><span class="status-badge active">Aktiv</span></td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-outline btn-sm" onclick="editUser(${u.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDelete(${u.id}, '${App.escapeHtml(u.name)}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h4>Nuk u gjet asnjë përdorues</h4></div></td></tr>';
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderUsers);
+    document.getElementById('roleFilter').addEventListener('change', renderUsers);
+
+    function openAddModal() {
+      document.getElementById('modalTitle').textContent = 'Shto Përdorues';
+      document.getElementById('userForm').reset();
+      document.getElementById('userId').value = '';
+      document.getElementById('userPassword').required = true;
+      document.getElementById('userPassword').placeholder = 'Shkruani fjalëkalimin';
+      document.getElementById('saveUserBtn').textContent = 'Ruaj Përdoruesin';
+      App.openModal('userModal');
+    }
+
+    function editUser(id) {
+      const list = Auth.getUsers();
+      const u = list.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('modalTitle').textContent = 'Ndrysho Përdorues';
+      document.getElementById('userId').value = u.id;
+      document.getElementById('userNameInput').value = u.name;
+      document.getElementById('userEmail').value = u.email;
+      document.getElementById('userPassword').value = '';
+      document.getElementById('userPassword').required = false;
+      document.getElementById('userPassword').placeholder = 'Lini bosh për të ruajtur';
+      document.getElementById('userRoleSelect').value = u.role;
+      document.getElementById('saveUserBtn').textContent = 'Përditëso Përdorues';
+      App.openModal('userModal');
+    }
+
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = document.getElementById('userId').value;
+      const data = {
+        name: document.getElementById('userNameInput').value,
+        email: document.getElementById('userEmail').value,
+        role: document.getElementById('userRoleSelect').value,
+      };
+      const password = document.getElementById('userPassword').value;
+      if (password) data.password = password;
+
+      if (id) {
+        Auth.updateUser(parseInt(id), data);
+        App.showToast('Përdoruesi u përditësua!');
+      } else {
+        if (!password) { App.showToast('Fjalëkalimi kërkohet', 'error'); return; }
+        data.password = password;
+        Auth.addUser(data);
+        App.showToast('Përdoruesi u shtua!');
+      }
+      App.closeModal('userModal');
+      renderUsers();
+    });
+
+    function confirmDelete(id, name) {
+      deleteUserId = id;
+      document.getElementById('deleteItemName').textContent = `"${name}"`;
+      App.openModal('deleteModal');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+      if (deleteUserId) {
+        const currentUser = Auth.getUser();
+        if (currentUser && currentUser.id === deleteUserId) {
+          App.showToast('Nuk mund të fshini veten!', 'error');
+          App.closeModal('deleteModal');
+          deleteUserId = null;
+          return;
+        }
+        Auth.deleteUser(deleteUserId);
+        App.showToast('Përdoruesi u fshi!');
+        App.closeModal('deleteModal');
+        deleteUserId = null;
+        renderUsers();
+      }
+    });
+
+    (function init() {
+      const inquiries = DB.getInquiries();
+      document.getElementById('inqBadge').textContent = inquiries.filter(i => i.status === 'new').length;
+      renderUsers();
+    })();
+  </script>
+</body>
+</html>
+
